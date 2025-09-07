@@ -5,8 +5,10 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "alembic>=1.16.5",
     "dependency-injector>=4.48.1",
     "fastapi[standard]>=0.116.1",
+    "sqlalchemy>=2.0.43",
 ]
 
 [dependency-groups]
