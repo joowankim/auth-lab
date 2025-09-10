@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 
-from api.account.entrypoint.api import router as account_router
 from api.dependency.container import application_container
+from api.account.entrypoint.api import router as account_router
 
 
 def route_app(app: FastAPI) -> None:
