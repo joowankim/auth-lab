@@ -5,9 +5,7 @@ from api.database import connect_db
 from api.account.dependency import AccountContainer
 
 
-MODULES = [
-    "api.account.entrypoint.api",
-]
+MODULES = ["api.account.entrypoint.api"]
 
 
 def generate_uuid() -> str:
@@ -16,7 +14,7 @@ def generate_uuid() -> str:
 
 class ApplicationContainer(containers.DeclarativeContainer):
     db_session = providers.Singleton(connect_db)
-    uuid_generator = providers.Factory(lambda: generate_uuid)
+    uuid_generator = providers.Object(generate_uuid)
 
     account = providers.Container(
         AccountContainer,

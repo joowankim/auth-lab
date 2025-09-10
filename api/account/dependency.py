@@ -2,6 +2,7 @@ from dependency_injector import containers, providers
 
 from api.account.adapter.repository import AccountRepository
 from api.account.domain.service import AccountRegistry
+from api.account.handlers import SignUpHandler
 
 
 class AdapterContainer(containers.DeclarativeContainer):
@@ -24,6 +25,15 @@ class DomainContainer(containers.DeclarativeContainer):
     )
 
 
+class HandlerContainer(containers.DeclarativeContainer):
+    domain = providers.DependenciesContainer()
+
+    sign_up_handler = providers.Factory(
+        SignUpHandler,
+        account_registry=domain.account_registry,
+    )
+
+
 class AccountContainer(containers.DeclarativeContainer):
     uuid_generator = providers.Dependency()
     db_session = providers.Dependency()
@@ -37,4 +47,9 @@ class AccountContainer(containers.DeclarativeContainer):
         DomainContainer,
         uuid_generator=uuid_generator,
         adapter=adapter,
+    )
+
+    handler = providers.Container(
+        HandlerContainer,
+        domain=domain,
     )

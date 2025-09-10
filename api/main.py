@@ -1,17 +1,17 @@
 from fastapi import FastAPI
 
 from api.account.entrypoint.api import router as account_router
+from api.dependency.container import application_container
 
-
-def register_routers(app: FastAPI) -> None:
+def route_app(app: FastAPI) -> None:
     app.include_router(account_router)
 
 
 def create_app() -> FastAPI:
-    _app = FastAPI()
-    register_routers(_app)
-    return _app
-
+    app = FastAPI()
+    app.container = application_container
+    route_app(app)
+    return app
 
 app = create_app()
 
