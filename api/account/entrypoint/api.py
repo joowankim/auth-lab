@@ -53,5 +53,4 @@ async def sign_up(
         Depends(Provide[ApplicationContainer.account.handler.sign_up_handler]),
     ],
 ):
-    print(__name__)
     return handler.handle(cmd)
