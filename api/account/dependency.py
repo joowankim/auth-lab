@@ -16,7 +16,7 @@ class AdapterContainer(containers.DeclarativeContainer):
 
 class DomainContainer(containers.DeclarativeContainer):
     uuid_generator = providers.Dependency()
-    adapter = providers.DependenciesContainer()
+    adapter: AdapterContainer = providers.DependenciesContainer()
 
     account_registry = providers.Factory(
         AccountRegistry,
@@ -26,7 +26,7 @@ class DomainContainer(containers.DeclarativeContainer):
 
 
 class HandlerContainer(containers.DeclarativeContainer):
-    domain = providers.DependenciesContainer()
+    domain: DomainContainer = providers.DependenciesContainer()
 
     sign_up_handler = providers.Factory(
         SignUpHandler,
