@@ -1,4 +1,5 @@
-from collections.abc import Callable
+import contextlib
+from collections.abc import Callable, Generator
 from typing import Generic, TypeVar, TypeAlias
 import abc
 
@@ -24,6 +25,15 @@ class SQLRepository(abc.ABC, Generic[E, R]):
     @abc.abstractmethod
     def dehydrate(self, record: R) -> E:
         raise NotImplementedError
+
+    @contextlib.contextmanager
+    def transaction(self) -> Generator[Session, None, None]:
+        try:
+            yield self.db
+            self.db.commit()
+        except Exception as exc:
+            self.db.rollback()
+            raise exc
 
     def add(self, obj: E) -> None:
         record = self.hydrate(obj)

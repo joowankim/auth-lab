@@ -1,6 +1,13 @@
 import uuid
 
 from dependency_injector import containers, providers
+from api.database import connect_db
+from api.account.dependency import AccountContainer
+
+
+MODULES = [
+    "api.account.entrypoint.api",
+]
 
 
 def generate_uuid() -> str:
@@ -13,5 +20,10 @@ class ApplicationContainer(containers.DeclarativeContainer):
 
     account = providers.Container(
         AccountContainer,
+        uuid_generator=uuid_generator,
         db_session=db_session,
     )
+
+
+application_container = ApplicationContainer()
+application_container.wire(modules=MODULES)

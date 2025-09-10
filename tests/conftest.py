@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session, sessionmaker
 from testcontainers.postgres import PostgresContainer
 
 from api.database import Base
+from api.dependency.container import ApplicationContainer
 
 pytest_plugins = ["tests.fixture"]
 
@@ -33,3 +34,10 @@ def db_session(test_engine: Engine) -> Generator[Session, None, None]:
     yield session
     session.rollback()
     session.close()
+
+
+@pytest.fixture
+def container() -> ApplicationContainer:
+    con = ApplicationContainer()
+    con.wire(modules=[__name__])
+    return con
