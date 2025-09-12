@@ -5,8 +5,11 @@ from dependency_injector.wiring import inject, Provide
 from fastapi import APIRouter, Depends
 
 from api.account import handlers
+from api.account.adapter import repository
+from api.account.domain import model
 from api.account.schema import response, command
 from api.dependency.container import ApplicationContainer
+from api import permission
 
 router = APIRouter()
 
@@ -91,3 +94,41 @@ async def sign_in(
     ],
 ):
     return handler.handle(cmd)
+
+
+@router.delete(
+    "/v1/accounts/access-tokens",
+    tags=["accounts"],
+    summary="Sign out from the current session",
+    description="Sign out from the current session by invalidating the access token.",
+    status_code=http.HTTPStatus.NO_CONTENT,
+    responses={
+        http.HTTPStatus.NO_CONTENT.value: {
+            "description": "Sign-out successful",
+            "content": {},
+        },
+        http.HTTPStatus.UNAUTHORIZED.value: {
+            "description": "Unauthorized request",
+            "content": {
+                "application/json": {
+                    "example": {"detail": "Not authenticated"},
+                },
+            },
+        },
+    },
+)
+@inject
+async def sign_out(
+    current_access_session: Annotated[
+        model.AccessSession, Depends(permission.get_current_session)
+    ],
+    access_session_repository: Annotated[
+        repository.AccessSessionRepository,
+        Depends(
+            Provide[ApplicationContainer.account.adapter.access_session_repository]
+        ),
+    ],
+):
+    with access_session_repository.transaction():
+        access_session_repository.delete(current_access_session)
+    return None

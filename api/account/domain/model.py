@@ -30,6 +30,10 @@ class AccessSession(common.Entity):
     created_at: common.DateTime
     expires_at: common.DateTime
 
+    @property
+    def is_expired(self) -> bool:
+        return pendulum.DateTime.utcnow() >= self.expires_at
+
     @classmethod
     def create(cls, id: str, account_id: str, ttl_seconds: int) -> Self:
         created_at = pendulum.DateTime.utcnow()
