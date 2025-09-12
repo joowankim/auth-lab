@@ -5,7 +5,10 @@ from api.database import connect_db
 from api.account.dependency import AccountContainer
 
 
-MODULES = ["api.account.entrypoint.api"]
+MODULES = [
+    "api.account.entrypoint.api",
+    "api.permission",
+]
 
 
 def generate_uuid() -> str:
