@@ -20,3 +20,6 @@ class Account(common.Entity):
             hashed_password=hashed_password,
             created_at=created_at,
         )
+
+    def verify_password(self, plain_password: str) -> bool:
+        return security.verify_password(plain_password, self.hashed_password)

@@ -1,7 +1,7 @@
 from dependency_injector import containers, providers
 
 from api.account.adapter.repository import AccountRepository
-from api.account.domain.service import AccountRegistry
+from api.account.domain.service import AccountRegistry, Authenticator
 from api.account.handlers import SignUpHandler
 
 
@@ -21,6 +21,11 @@ class DomainContainer(containers.DeclarativeContainer):
     account_registry = providers.Factory(
         AccountRegistry,
         id_generator=uuid_generator,
+        account_repository=adapter.account_repository,
+    )
+
+    authenticator = providers.Factory(
+        Authenticator,
         account_repository=adapter.account_repository,
     )
 

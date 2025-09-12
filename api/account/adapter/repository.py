@@ -25,3 +25,11 @@ class AccountRepository(common.SQLRepository[model.Account, database.Account]):
             hashed_password=record.hashed_password,
             created_at=pendulum.instance(record.created_at),
         )
+
+    def find_by_email(self, email: str) -> model.Account:
+        record = (
+            self.db.query(self._model_cls)
+            .filter(self._model_cls.email == email)
+            .first()
+        )
+        return record and self.dehydrate(record)
