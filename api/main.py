@@ -18,7 +18,7 @@ def create_app() -> FastAPI:
     _app = FastAPI()
     _app.container = application_container
     route_app(_app)
-    register_exception_handlers(app)
+    register_exception_handlers(_app)
     return _app
 
 

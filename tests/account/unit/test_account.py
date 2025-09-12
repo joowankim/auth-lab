@@ -6,7 +6,7 @@ from api.account.domain.model import Account
 
 
 def test_newbie(base_account: Account):
-    id= "test01"
+    id = "test01"
     email = "test@test.com"
     plain_password = "plain-password"
     created_at = pendulum.datetime(2025, 9, 10, 10, 0, 0)

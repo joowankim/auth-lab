@@ -18,10 +18,10 @@ class AccountRepository(common.SQLRepository[model.Account, database.Account]):
             created_at=obj.created_at,
         )
 
-    def dehydrate(self, record: model.Account) -> model.Account:
+    def dehydrate(self, record: database.Account) -> model.Account:
         return model.Account(
             id=record.id,
             email=record.email,
             hashed_password=record.hashed_password,
-            created_at=record.created_at,
+            created_at=pendulum.instance(record.created_at),
         )
