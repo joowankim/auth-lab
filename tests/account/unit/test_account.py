@@ -28,3 +28,19 @@ def test_newbie(base_account: Account):
             )
 
     assert account == expected
+
+
+def test_verify_password_with_correct_password(base_account: Account):
+    plain_password = "plain-password"
+    with mock.patch("api.security.verify_password", return_value=True):
+        result = base_account.verify_password(plain_password)
+
+    assert result is True
+
+
+def test_verify_password_with_incorrect_password(base_account: Account):
+    plain_password = "wrong-password"
+    with mock.patch("api.security.verify_password", return_value=False):
+        result = base_account.verify_password(plain_password)
+
+    assert result is False

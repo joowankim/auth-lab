@@ -25,3 +25,43 @@ class AccountRepository(common.SQLRepository[model.Account, database.Account]):
             hashed_password=record.hashed_password,
             created_at=pendulum.instance(record.created_at),
         )
+
+    def find_by_email(self, email: str) -> model.Account | None:
+        record = (
+            self.db.query(self._model_cls)
+            .filter(self._model_cls.email == email)
+            .first()
+        )
+        return record and self.dehydrate(record)
+
+
+class AccessSessionRepository(
+    common.SQLRepository[model.AccessSession, database.AccessSession]
+):
+    def __init__(self, db: Session):
+        super().__init__(db, database.AccessSession)
+
+    def hydrate(self, obj: model.AccessSession) -> database.AccessSession:
+        return database.AccessSession(
+            id=obj.id,
+            account_id=obj.account_id,
+            created_at=obj.created_at,
+            expires_at=obj.expires_at,
+        )
+
+    def dehydrate(self, record: database.AccessSession) -> model.AccessSession:
+        return model.AccessSession(
+            id=record.id,
+            account_id=record.account_id,
+            created_at=pendulum.instance(record.created_at),
+            expires_at=pendulum.instance(record.expires_at),
+        )
+
+    def save(self, obj: model.AccessSession) -> None:
+        self.db.query(database.AccessSession).filter(
+            database.AccessSession.account_id == obj.account_id
+        ).delete()
+
+        new_session = self.hydrate(obj)
+        self.db.add(new_session)
+        self.db.flush()
