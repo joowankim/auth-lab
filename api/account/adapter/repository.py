@@ -26,7 +26,7 @@ class AccountRepository(common.SQLRepository[model.Account, database.Account]):
             created_at=pendulum.instance(record.created_at),
         )
 
-    def find_by_email(self, email: str) -> model.Account:
+    def find_by_email(self, email: str) -> model.Account | None:
         record = (
             self.db.query(self._model_cls)
             .filter(self._model_cls.email == email)
