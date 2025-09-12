@@ -25,3 +25,11 @@ class Account(EntityBase):
     email = Column(String, unique=True, nullable=False)
     hashed_password = Column(String, nullable=False)
     created_at = Column(DateTime, nullable=False)
+
+
+class AccessSession(EntityBase):
+    __tablename__ = "access_sessions"
+
+    account_id = Column(String, nullable=False)
+    created_at = Column(DateTime, nullable=False)
+    expires_at = Column(DateTime, nullable=False)

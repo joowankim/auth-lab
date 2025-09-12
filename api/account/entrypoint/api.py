@@ -54,3 +54,40 @@ async def sign_up(
     ],
 ):
     return handler.handle(cmd)
+
+
+@router.post(
+    "/v1/accounts/sign-in",
+    tags=["accounts"],
+    summary="Sign in to an account",
+    description="Sign in to an account with the provided email and password.",
+    status_code=http.HTTPStatus.OK,
+    response_model=response.AccessToken,
+    responses={
+        http.HTTPStatus.OK.value: {
+            "description": "Sign-in successful",
+            "content": {
+                "application/json": {
+                    "example": {"message": "Sign-in successful"},
+                },
+            },
+        },
+        http.HTTPStatus.UNAUTHORIZED.value: {
+            "description": "Invalid email or password",
+            "content": {
+                "application/json": {
+                    "example": {"detail": "Invalid email or password"},
+                },
+            },
+        },
+    },
+)
+@inject
+async def sign_in(
+    cmd: command.SignIn,
+    handler: Annotated[
+        handlers.SignInHandler,
+        Depends(Provide[ApplicationContainer.account.handler.sign_in_handler]),
+    ],
+):
+    return handler.handle(cmd)

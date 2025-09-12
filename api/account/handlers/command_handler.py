@@ -11,3 +11,14 @@ class SignUpHandler:
             email=cmd.email, plain_password=cmd.password
         )
         return response.AccountId(account_id=account_id)
+
+
+class SignInHandler:
+    def __init__(self, authorizer: service.Authorizer):
+        self.authorizer = authorizer
+
+    def handle(self, cmd: command.SignIn) -> response.AccessToken:
+        access_token = self.authorizer.authorize(
+            email=cmd.email, plain_password=cmd.password
+        )
+        return response.AccessToken(access_token=access_token)

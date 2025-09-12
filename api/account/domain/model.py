@@ -23,3 +23,20 @@ class Account(common.Entity):
 
     def verify_password(self, plain_password: str) -> bool:
         return security.verify_password(plain_password, self.hashed_password)
+
+
+class AccessSession(common.Entity):
+    account_id: str
+    created_at: common.DateTime
+    expires_at: common.DateTime
+
+    @classmethod
+    def create(cls, id: str, account_id: str, ttl_seconds: int) -> Self:
+        created_at = pendulum.DateTime.utcnow()
+        expires_at = created_at.add(seconds=ttl_seconds)
+        return cls(
+            id=id,
+            account_id=account_id,
+            created_at=created_at,
+            expires_at=expires_at,
+        )

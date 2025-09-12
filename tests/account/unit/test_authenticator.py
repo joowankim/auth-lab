@@ -9,7 +9,7 @@ from api.account.adapter.repository import AccountRepository
 from api.account.domain.model import Account
 from api.account.domain.service import Authenticator
 from api.dependency.container import ApplicationContainer
-from api.exceptions import NotFoundError
+from api.exceptions import NotFoundError, UnauthorizedError
 
 
 @pytest.fixture
@@ -48,7 +48,7 @@ def test_authenticate_with_valid_credentials(
     with mock.patch("api.security.verify_password", return_value=True):
         result = authenticator.authenticate(email, plain_password)
 
-    assert result is True
+    assert result == base_account
 
 
 def test_authenticate_with_invalid_password(
@@ -62,9 +62,8 @@ def test_authenticate_with_invalid_password(
     mock_account_repository.find_by_email.return_value = base_account
 
     with mock.patch("api.security.verify_password", return_value=False):
-        result = authenticator.authenticate(email, plain_password)
-
-    assert result is False
+        with pytest.raises(UnauthorizedError, match="Invalid password"):
+            authenticator.authenticate(email, plain_password)
 
 
 def test_authenticate_with_nonexistent_email(
