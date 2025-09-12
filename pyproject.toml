@@ -5,12 +5,19 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "alembic>=1.16.5",
     "dependency-injector>=4.48.1",
-    "fastapi[standard]>=0.116.1",
+    "fastapi>=0.116.1",
+    "passlib[bcrypt]>=1.7.4",
+    "pendulum>=3.1.0",
+    "psycopg2-binary>=2.9.10",
+    "sqlalchemy>=2.0.43",
+    "uvicorn>=0.35.0",
 ]
 
 [dependency-groups]
 dev = [
     "pre-commit>=4.3.0",
     "pytest>=8.4.2",
+    "testcontainers[postgres]>=4.13.0",
 ]
