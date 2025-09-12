@@ -58,8 +58,8 @@ class AccessSessionRepository(
         )
 
     def save(self, obj: model.AccessSession) -> None:
-        self.db.query(database.AccessSession).filter(
-            database.AccessSession.account_id == obj.account_id
+        self.db.query(self._model_cls).filter(
+            self._model_cls.account_id == obj.account_id
         ).delete()
 
         new_session = self.hydrate(obj)
@@ -67,8 +67,8 @@ class AccessSessionRepository(
         self.db.flush()
 
     def delete(self, obj: model.AccessSession) -> None:
-        self.db.query(database.AccessSession).filter(
-            database.AccessSession.account_id == obj.account_id
+        self.db.query(self._model_cls).filter(
+            self._model_cls.account_id == obj.account_id
         ).delete()
         self.db.flush()
 
